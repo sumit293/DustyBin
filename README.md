@@ -34,3 +34,6 @@ void* memory = malloc(sizeOf(40));
 we cant get cox malloc stores in  heap and heap non continuos it is disposssiblee    and that called as external fragmentation wow  horny name 
 
 again let see how to allocate memoey for  now 
+
+fak i just found the solution that if i want to randomly alocate or delocate the memory not getting cought by external fragmetation
+what if i make my own memory alocator like writing your own malloc 
