@@ -36,4 +36,4 @@ we cant get cox malloc stores in  heap and heap non continuos it is disposssible
 again let see how to allocate memoey for  now 
 
 fak i just found the solution that if i want to randomly alocate or delocate the memory not getting cought by external fragmetation
-what if i make my own memory alocator like writing your own malloc 
+what if i make my own memory alocator like writing your own malloc so we allready aloocate memory and when  owr malloc function is called we offer a part of it 
