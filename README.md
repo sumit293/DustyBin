@@ -37,3 +37,28 @@ again let see how to allocate memoey for  now
 
 fak i just found the solution that if i want to randomly alocate or delocate the memory not getting cought by external fragmetation
 what if i make my own memory alocator like writing your own malloc so we allready aloocate memory and when  owr malloc function is called we offer a part of it 
+
+day 2 
+I found out  that my allocator also has several problems 
+the more the problems more new things coming  up 
+the most common problem is with my allocator is i cannot free a indivial block coz we  forgot to store owr metadata that mean i  need to  wrerite the whole code base  for it myy gott 
+and so thats the reason we canot identify garbage collection yet 
+
+Memory alignment is the requirement that an object must be stored at an address that is a multiple of its required alignment.
+and why  we need memory alloghment coz we make the blok but when we give men=mory to two consiqative objects theres  a bog chances to have padding in betwwen then and what happen it ill be a hardware waste to cannot use such costly peice of shit semi cunductor  
+
+so we neet to calulte the space and data we need positioning after some reaserch i found that we can  done it with by 
+alignedSize = (size + alignment - 1) / alignment * alignment;
+creep ass formula 
+
+and luckyly   C++ provides an operator called alignof() that tells us the alignment requirement of a type.
+and for DustyBin  i am using 
+constexpr std::size_t ALIGNMENT = alignof(std::max_align_t);
+
+every time i write std it reminds me of secssual tranmission deases   goofy goofy 
+ and about my expression 
+ This will allow our allocator to support ordinary types with fundamental alignment requirements. Overaligned types will require additional support later.
+
+ and i found iut that to store the meta data of a veriable we can use block header it is structure that store the size , isfree, next    woooooow finaly found out 
+
+ 

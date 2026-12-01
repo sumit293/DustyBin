@@ -13,6 +13,9 @@ int main(){
     std::cout << "A: " << a << "\n";
     std::cout << "B: " << b << "\n";
     std::cout << "C: " << c << "\n";
+    
+
+
 
     std::cout << "\nMemory status:\n";
     allocator.disply();
