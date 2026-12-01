@@ -1,38 +1,46 @@
 #include "MemoryAllocator.hpp"
+
 #include <iostream>
 #include <cstdlib>
 #include <new>
+#include <limits>
 
-MemoryAllocator::MemoryAllocator(std::size_t size) : capacity(size), ofset(0){
+MemoryAllocator::MemoryAllocator(std::size_t size)
+    : capacity(size),
+      ofset(0),
+      head(nullptr),
+      tail(nullptr) {
+
     pool = static_cast<char*>(std::malloc(size));
 
-    if(pool == nullptr) {
-        throw std::bad_alloc();
-    }
-    std::cout << "MemoryAllocator created with capacity: " << capacity << " bytes." << std::endl;
-}
-void* MemoryAllocator::allocate(std::size_t size){
-    if(size == 0 || size > capacity - ofset) {
+    if (pool == nullptr) {
         throw std::bad_alloc();
     }
 
-    void* ptr = pool + ofset;
-    ofset += size;
+    std::cout << "Memory pool created: "
+              << capacity << " bytes\n";
+}
 
-    std::cout << "Allocated " << size << " bytes. Current offset: " << ofset << std::endl;
-    return ptr;
-}
-void MemoryAllocator::reset() {
-    ofset = 0;
-    std::cout << "MemoryAllocator reset. Current offset: " << ofset << std::endl;
-}
-void MemoryAllocator::disply() const{
-    std::cout << "MemoryAllocator status: " << std::endl;
-    std::cout << "Capacity: " << capacity << " bytes" << std::endl;
-    std::cout << "used " << ofset << " bytes" << std::endl;
-}
 MemoryAllocator::~MemoryAllocator() {
     std::free(pool);
 
+   
+
     std::cout << "Memory pool destroyed\n";
+}
+
+// Align a block size to the system's maximum alignment requirement.
+std::size_t MemoryAllocator::alignSize(
+    std::size_t size) const {
+
+    constexpr std::size_t alignment =
+        alignof(std::max_align_t);
+
+    if (size > std::numeric_limits<std::size_t>::max()
+               - (alignment - 1)) {
+        throw std::bad_alloc();
+    }
+
+    return ((size + alignment - 1)
+            / alignment) * alignment;
 }

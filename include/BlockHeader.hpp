@@ -7,6 +7,6 @@ struct alignas(std::max_align_t)BlockHeader{
     std::size_t size;
     bool isFree;
     BlockHeader* next;
-}
+};
 
-#endif // BLOCK_HEADER_HPP
+#endif
